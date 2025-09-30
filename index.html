@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vibe Coding Tournament — Waitlist</title>
+  <meta name="description" content="Register for the Vibe Coding Tournament waitlist. Join coders worldwide for challenges, prizes, and good vibes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo-wrap">
+        <img src="assets/favicon.svg" alt="Vibe Coding Logo" class="logo" />
+        <span class="brand">Vibe Coding Tournament</span>
+      </div>
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#waitlist">Waitlist</a>
+        <a href="participants.html">Participants</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Code to the Beat. Compete for the Win.</h1>
+        <p class="subtitle">A global, high‑energy tournament blending algorithmic puzzles, creative coding, and real‑time vibes. Solo or squad up — beginners welcome.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#waitlist">Join the Waitlist</a>
+          <span class="meta">Next season kickoff: Winter 2025</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><span id="countSignups">0</span><label>People on the waitlist</label></div>
+          <div class="stat"><span>4</span><label>Tracks (Algo, Web, Data, Creative)</label></div>
+          <div class="stat"><span>💸</span><label>Prizes and swag</label></div>
+        </div>
+      </div>
+      <div class="gradient-bg" aria-hidden="true"></div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container grid-2">
+        <div>
+          <h2>What is the Vibe Coding Tournament?</h2>
+          <p>
+            Vibe Coding Tournament is a multi‑round competition designed for developers of all levels. Expect a mix of fast sprints and themed challenges across four tracks:
+          </p>
+          <ul>
+            <li><strong>Algorithms</strong> — timed problem‑solving</li>
+            <li><strong>Web</strong> — front‑end and back‑end mini‑builds</li>
+            <li><strong>Data</strong> — analytics and ML snippets</li>
+            <li><strong>Creative</strong> — generative, visual, or audio coding</li>
+          </ul>
+          <p>
+            We prioritize an inclusive, friendly atmosphere with mentorship, feedback, and community‑driven judging.
+          </p>
+        </div>
+        <div class="card">
+          <h3>At a glance</h3>
+          <ul class="checks">
+            <li>Free to join waitlist</li>
+            <li>Virtual + async friendly</li>
+            <li>Beginner and advanced divisions</li>
+            <li>Team or solo play</li>
+            <li>Prizes, badges, and swag</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="waitlist" id="waitlist">
+      <div class="container">
+        <h2>Get on the Waitlist</h2>
+        <p>We’ll email you when registration opens. Spots are limited per division — save yours now.</p>
+
+        <form id="waitlistForm" class="form card" novalidate>
+          <div class="grid-form">
+            <div class="form-field">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" placeholder="Ada Lovelace" required />
+              <small class="error" data-for="name"></small>
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@domain.com" required />
+              <small class="error" data-for="email"></small>
+            </div>
+
+            <div class="form-field">
+              <label for="nickname">Nickname</label>
+              <input type="text" id="nickname" name="nickname" placeholder="CodeMaster" required />
+              <small class="error" data-for="nickname"></small>
+            </div>
+
+            <div class="form-field">
+              <label for="city">City</label>
+              <input type="text" id="city" name="city" placeholder="San Francisco" required />
+              <small class="error" data-for="city"></small>
+            </div>
+
+            <div class="form-field">
+              <label for="github">GitHub or portfolio (optional)</label>
+              <input type="url" id="github" name="github" placeholder="https://github.com/yourhandle" />
+            </div>
+
+            <div class="form-field">
+              <label for="experience">Experience level</label>
+              <select id="experience" name="experience" required>
+                <option value="">Select...</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+              </select>
+              <small class="error" data-for="experience"></small>
+            </div>
+
+            <div class="form-field">
+              <label for="track">Preferred track</label>
+              <select id="track" name="track" required>
+                <option value="">Select...</option>
+                <option>Algorithms</option>
+                <option>Web</option>
+                <option>Data</option>
+                <option>Creative</option>
+              </select>
+              <small class="error" data-for="track"></small>
+            </div>
+
+            <div class="form-field">
+              <label for="timezone">Timezone</label>
+              <input type="text" id="timezone" name="timezone" placeholder="e.g., UTC−5, PST, IST" />
+            </div>
+
+            <div class="form-field full">
+              <label class="checkbox">
+                <input type="checkbox" id="consent" required />
+                <span>I agree to receive tournament updates via email.</span>
+              </label>
+              <small class="error" data-for="consent"></small>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="submitBtn">Join waitlist</button>
+            <button type="button" id="exportCsv" class="btn ghost">Export CSV</button>
+          </div>
+          <p class="form-meta">We respect your privacy. You can opt out anytime.</p>
+        </form>
+
+        <details class="card muted" id="entriesPanel">
+          <summary>Preview saved entries (local only)</summary>
+          <div id="entriesTableWrap"></div>
+        </details>
+
+        <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="container">
+        <h2>FAQ</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>How much does it cost?</h3>
+            <p>Joining the waitlist is free. Final tournament pricing and sponsorships will be announced later.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Do I need to be an expert?</h3>
+            <p>No. There are beginner, intermediate, and advanced divisions with tailored challenges.</p>
+          </div>
+          <div class="faq-item">
+            <h3>When does it happen?</h3>
+            <p>Next season kicks off Winter 2025 with regional qualifiers followed by finals.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Is my data shared?</h3>
+            <p>Your entries are securely stored in our database and only used for tournament communications. We never share your data with third parties.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Vibe Coding. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

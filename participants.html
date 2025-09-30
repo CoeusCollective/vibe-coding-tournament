@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Participants — Vibe Coding Tournament</title>
+  <meta name="description" content="View all registered participants for the Vibe Coding Tournament." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo-wrap">
+        <img src="assets/favicon.svg" alt="Vibe Coding Logo" class="logo" />
+        <span class="brand">Vibe Coding Tournament</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html#about">About</a>
+        <a href="index.html#waitlist">Waitlist</a>
+        <a href="participants.html">Participants</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="participants-section">
+      <div class="container">
+        <div class="page-header">
+          <h1>Registered Participants</h1>
+          <p class="subtitle">Meet the coders joining the Vibe Coding Tournament</p>
+          <div class="stats-inline">
+            <div class="stat-badge">
+              <span id="totalCount">0</span>
+              <label>Total Participants</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-controls">
+            <input type="text" id="searchInput" placeholder="Search by name, nickname, or city..." class="search-input" />
+            <button id="refreshBtn" class="btn ghost">🔄 Refresh</button>
+          </div>
+
+          <div id="loadingState" class="loading-state">
+            <div class="spinner"></div>
+            <p>Loading participants...</p>
+          </div>
+
+          <div id="errorState" class="error-state" style="display: none;">
+            <p class="error-message"></p>
+            <button class="btn primary" onclick="loadParticipants()">Retry</button>
+          </div>
+
+          <div id="tableContainer" style="display: none;">
+            <div class="table-wrap">
+              <table class="table participants-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Nickname</th>
+                    <th>Name</th>
+                    <th>City</th>
+                    <th>Email</th>
+                    <th>Experience</th>
+                    <th>Track</th>
+                    <th>Timezone</th>
+                    <th>GitHub</th>
+                    <th>Joined</th>
+                  </tr>
+                </thead>
+                <tbody id="participantsTableBody">
+                  <!-- Populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+            <div id="noResults" class="no-results" style="display: none;">
+              <p>No participants found matching your search.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Vibe Coding. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/participants.js" defer></script>
+</body>
+</html>

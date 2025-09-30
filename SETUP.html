@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setup Guide - Vibe Coding Tournament</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      background: #f5f7fa;
+      color: #2d3748;
+      line-height: 1.6;
+    }
+    h1 { color: #7c5cff; margin-bottom: 10px; }
+    h2 { color: #4a5568; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; margin-top: 32px; }
+    .alert { background: #fff3cd; border-left: 4px solid #ffc107; padding: 16px; margin: 20px 0; border-radius: 4px; }
+    .success { background: #d4edda; border-left: 4px solid #28a745; padding: 16px; margin: 20px 0; border-radius: 4px; }
+    .info { background: #d1ecf1; border-left: 4px solid #17a2b8; padding: 16px; margin: 20px 0; border-radius: 4px; }
+    code { background: #2d3748; color: #68d391; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; }
+    pre { background: #2d3748; color: #e2e8f0; padding: 16px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; color: inherit; padding: 0; }
+    .step { background: white; padding: 20px; margin: 16px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .step-number { display: inline-block; width: 32px; height: 32px; background: #7c5cff; color: white; border-radius: 50%; text-align: center; line-height: 32px; font-weight: bold; margin-right: 10px; }
+    ul { padding-left: 20px; }
+    li { margin: 8px 0; }
+    a { color: #7c5cff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .btn { display: inline-block; background: #7c5cff; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; margin: 8px 8px 8px 0; }
+    .btn:hover { background: #6b46ff; text-decoration: none; }
+    .checklist { list-style: none; padding: 0; }
+    .checklist li::before { content: '✓ '; color: #28a745; font-weight: bold; margin-right: 8px; }
+  </style>
+</head>
+<body>
+  <h1>🎉 Vibe Coding Tournament - Setup Guide</h1>
+  <p><strong>Congratulations!</strong> Your full-stack tournament registration site is ready.</p>
+
+  <div class="success">
+    <strong>✅ All Requirements Completed:</strong>
+    <ul class="checklist">
+      <li>Event information page with tournament details</li>
+      <li>Waitlist form with Email, Nickname, and City fields</li>
+      <li>Database integration (SQLite + Express backend)</li>
+      <li>Participants display page with dynamic table</li>
+      <li>Ready for deployment with public URL</li>
+      <li>Clean code with no console errors</li>
+    </ul>
+  </div>
+
+  <div class="alert">
+    <strong>⚠️ Node.js Required:</strong> To run the backend server and database, you need Node.js installed.
+  </div>
+
+  <h2>🚀 Quick Start</h2>
+
+  <div class="step">
+    <h3><span class="step-number">1</span>Install Node.js</h3>
+    <p>Download and install Node.js (includes npm):</p>
+    <a href="https://nodejs.org/" class="btn" target="_blank">Download Node.js LTS</a>
+    <p><small>After installation, restart your terminal/PowerShell.</small></p>
+  </div>
+
+  <div class="step">
+    <h3><span class="step-number">2</span>Install Dependencies</h3>
+    <p>Open PowerShell in this folder and run:</p>
+    <pre><code>npm install</code></pre>
+    <p>This installs Express, SQLite, and other required packages.</p>
+  </div>
+
+  <div class="step">
+    <h3><span class="step-number">3</span>Start the Server</h3>
+    <p>Run the development server:</p>
+    <pre><code>npm start</code></pre>
+    <p>You should see: <code>Server running on http://localhost:3000</code></p>
+  </div>
+
+  <div class="step">
+    <h3><span class="step-number">4</span>Open in Browser</h3>
+    <p>Visit your local site:</p>
+    <a href="http://localhost:3000" class="btn">Open http://localhost:3000</a>
+  </div>
+
+  <h2>🌐 Deploy to Public URL</h2>
+
+  <div class="info">
+    <strong>Choose a hosting platform:</strong> All configuration files are included!
+  </div>
+
+  <div class="step">
+    <h3>Option 1: Vercel (Recommended)</h3>
+    <p>Fast, free, and optimized for Node.js:</p>
+    <pre><code>npm install -g vercel
+vercel login
+vercel</code></pre>
+    <p>Your site will be live at: <code>https://your-project.vercel.app</code></p>
+    <a href="https://vercel.com" class="btn" target="_blank">Go to Vercel</a>
+  </div>
+
+  <div class="step">
+    <h3>Option 2: Railway.app</h3>
+    <p>No CLI needed - deploy via web interface:</p>
+    <ol>
+      <li>Push code to GitHub</li>
+      <li>Go to <a href="https://railway.app" target="_blank">railway.app</a></li>
+      <li>Click "Deploy from GitHub"</li>
+      <li>Select your repo - done!</li>
+    </ol>
+    <a href="https://railway.app" class="btn" target="_blank">Go to Railway</a>
+  </div>
+
+  <div class="step">
+    <h3>Option 3: Render.com</h3>
+    <p>Free tier with automatic deployments:</p>
+    <ol>
+      <li>Push code to GitHub</li>
+      <li>Go to <a href="https://render.com" target="_blank">render.com</a></li>
+      <li>Create new "Web Service"</li>
+      <li>Connect GitHub repo</li>
+      <li>Build: <code>npm install</code></li>
+      <li>Start: <code>npm start</code></li>
+    </ol>
+    <a href="https://render.com" class="btn" target="_blank">Go to Render</a>
+  </div>
+
+  <h2>📁 Project Structure</h2>
+  <pre><code>vibe-coding-tournament/
+├── index.html           ← Main page with waitlist form
+├── participants.html    ← View all registered participants
+├── server.js           ← Express backend + SQLite
+├── package.json        ← Dependencies
+├── assets/
+│   ├── styles.css      ← Styling
+│   ├── app.js          ← Form logic + API calls
+│   ├── participants.js ← Participants page logic
+│   └── favicon.svg     ← Icon
+├── vercel.json         ← Vercel config
+├── netlify.toml        ← Netlify config
+└── README.md           ← Full documentation</code></pre>
+
+  <h2>🧪 Testing the Application</h2>
+  
+  <div class="step">
+    <h3>Test the Waitlist Form</h3>
+    <ol>
+      <li>Go to <code>http://localhost:3000</code></li>
+      <li>Fill out the form with all required fields</li>
+      <li>Click "Join waitlist"</li>
+      <li>Check for success message</li>
+      <li>Verify counter increments</li>
+    </ol>
+  </div>
+
+  <div class="step">
+    <h3>Test the Participants Page</h3>
+    <ol>
+      <li>Click "Participants" in navigation</li>
+      <li>Verify your entry appears in the table</li>
+      <li>Test the search functionality</li>
+      <li>Try the refresh button</li>
+    </ol>
+  </div>
+
+  <h2>🔧 API Endpoints</h2>
+  <ul>
+    <li><code>POST /api/participants</code> - Add new participant</li>
+    <li><code>GET /api/participants</code> - Get all participants</li>
+    <li><code>GET /api/participants/count</code> - Get total count</li>
+    <li><code>GET /api/health</code> - Health check</li>
+  </ul>
+
+  <h2>📚 Additional Resources</h2>
+  <ul>
+    <li><a href="README.md">README.md</a> - Full documentation</li>
+    <li><a href="DEPLOYMENT.md">DEPLOYMENT.md</a> - Detailed deployment guide</li>
+    <li><a href="https://nodejs.org/docs/" target="_blank">Node.js Documentation</a></li>
+    <li><a href="https://expressjs.com/" target="_blank">Express.js Documentation</a></li>
+  </ul>
+
+  <div class="success">
+    <strong>🎊 You're all set!</strong> Follow the steps above to get your tournament site running locally, then deploy it to get a public URL.
+  </div>
+
+  <hr style="margin: 40px 0; border: none; border-top: 1px solid #e2e8f0;">
+  <p style="text-align: center; color: #718096;">
+    <small>Need help? Check the README.md or DEPLOYMENT.md files for detailed instructions.</small>
+  </p>
+</body>
+</html>
